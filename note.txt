@@ -1,0 +1,71 @@
+step by step
+1 - spring boot initializr for install depentdentcy
+2 - change version use version 2 
+3 - create Brand and Model in entity in src/main/java
+    3.1 entity for store in DB 
+4 - config to Postgres and change file application name property to yml
+5 - create repository for
+    5.1 database communication(save select upadate)
+6 - create service and impl for
+    6.1 business layer for
+7 - create controller
+    7.1 api endpoint
+8 - create in service impl 
+    @Service
+    public class BrandServiceImpl implements BrandService{
+	@Autowired
+	private BrandRepository brandRepository;
+	@Override
+	public Brand create(Brand brand) {
+		return brandRepository.save(brand);
+	}
+9 - brand controller
+    @RestController
+    @RequestMapping("brands")
+    public class BrandController {
+        public ResponseEntity<?> create(@RequestBody);
+    }
+10 - create DTO Brand
+    @Data
+    public class BrandDTO {
+        private String name;
+        private Integer id;
+    }
+11 - create pakages util in Service
+    create file mapper
+        public class Mapper {
+	    public static Brand toEntity(BrandDTO dto) {
+		Brand brand = new Brand();
+		brand.setId(dto.getId());
+		brand.setName(dto.getName());
+		return brand;
+	    }
+    }
+12 - upadate BrandController
+    package com.bunleap.phone_shop.controller;
+
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.http.ResponseEntity;
+    import org.springframework.web.bind.annotation.RequestBody;
+    import org.springframework.web.bind.annotation.RequestMapping;
+    import org.springframework.web.bind.annotation.RestController;
+    import com.bunleap.phone_shop.entity.Brand;
+    import com.bunleap.phone_shop.dto.BrandDTO;
+    import com.bunleap.phone_shop.service.BrandService;
+    import com.bunleap.phone_shop.service.util.Mapper;
+
+    @RestController
+    @RequestMapping("brands")
+    public class BrandController {
+        @Autowired
+        private BrandService brandService;
+        
+        public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
+        Brand brand = Mapper.toBrand(brandDTO);
+        brand = brandService.create(brand);
+            return ResponseEntity.ok(null);
+        }
+    }
+
+
+
