@@ -1,8 +1,6 @@
-package com.bunleap.phone_shop.service.util;
-
+package com.bunleap.phone_shop.util;
 import com.bunleap.phone_shop.dto.BrandDTO;
 import com.bunleap.phone_shop.entity.Brand;
-
 public class Mapper {
 	public static Brand toBrand(BrandDTO dto) {
 		Brand brand = new Brand();
