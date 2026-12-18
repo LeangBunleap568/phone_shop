@@ -1,5 +1,10 @@
 package com.bunleap.phone_shop.controller;
 
+import com.bunleap.phone_shop.repository.BrandRepository;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,38 +13,64 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.mapper.BrandMapper;
 import com.bunleap.phone_shop.dto.BrandDTO;
 import com.bunleap.phone_shop.service.BrandService;
-import com.bunleap.phone_shop.util.Mapper;
 
 import lombok.Getter;
 
 @RestController
 @RequestMapping("brands")
 public class BrandController {
+	private final BrandRepository brandRepository;
 	@Autowired
 	private BrandService brandService;
+
+	BrandController(BrandRepository brandRepository) {
+		this.brandRepository = brandRepository;
+	}
+
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
-		Brand brand = Mapper.toBrand(brandDTO);
+		Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
 		brand = brandService.create(brand);
-		return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
 	}
+
 	@GetMapping("{id}")
-	public ResponseEntity<?> getOneBrand(@PathVariable("id") Integer BrandId){
+	public ResponseEntity<?> getOneBrand(@PathVariable("id") Integer BrandId) {
 		Brand brand = brandService.getById(BrandId);
-		return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
 	}
+
 	@PutMapping("{id}")
-	public ResponseEntity<?> update(@PathVariable("id") Integer BrandId , @RequestBody BrandDTO brandDTO){
-		// BrandDTO ──toBrand()──►    Brand (ពី Client → ទៅ Database)
+	public ResponseEntity<?> update(@PathVariable("id") Integer BrandId, @RequestBody BrandDTO brandDTO) {
+		// BrandDTO ──toBrand()──► Brand (ពី Client → ទៅ Database)
 		// វាជាកន្លែងដែលការចម្ងង new name ពី clientទៅក្នុង object Brand ថ្មីមួយ
-		Brand brand = Mapper.toBrand(brandDTO);
+		Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
 		// ​ប្រគល់ការងារឪ្យ Service
 		Brand updatedBrand = brandService.update(BrandId, brand);
 		// respon
-		return ResponseEntity.ok(Mapper.toBrandDTO(updatedBrand)) ;
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updatedBrand));
+	}
+
+	@GetMapping()
+	public ResponseEntity<?> getBrands	() {
+		List<BrandDTO> list = brandService.getBrands()
+				.stream()
+				.map(brand -> BrandMapper.INSTANCE.toBrandDTO(brand))
+				.collect(Collectors.toList());
+		return ResponseEntity.ok(list);
+	}
+	@GetMapping("filter")
+	public ResponseEntity<?> getBrands(@RequestParam("name") String name) {
+		List<BrandDTO> list = brandService.getBrands(name)
+				.stream()
+				.map(brand -> BrandMapper.INSTANCE.toBrandDTO(brand))
+				.collect(Collectors.toList());
+		return ResponseEntity.ok(list);
 	}
 }
