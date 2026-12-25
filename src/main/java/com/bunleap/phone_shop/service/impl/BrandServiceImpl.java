@@ -19,10 +19,13 @@ import com.bunleap.phone_shop.specification.BrandFilter;
 import com.bunleap.phone_shop.specification.BrandSpec;
 import com.bunleap.phone_shop.utill.BrandFields;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class BrandServiceImpl implements BrandService {
 	@Autowired
-	private BrandRepository brandRepository;
+	private final BrandRepository brandRepository;
 
 	@Override
 	public Brand create(Brand brand) {
@@ -31,7 +34,8 @@ public class BrandServiceImpl implements BrandService {
 
 	@Override
 	public Brand getById(Integer id) {
-		return brandRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Brand", id));
+		return brandRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Brand", id));
 	}
 
 	@Override
@@ -92,7 +96,7 @@ public class BrandServiceImpl implements BrandService {
 			pageNumber = Integer.parseInt(params.get(PageUtill.PAGE_NUMBER));
 		}
 		BrandSpec brandSpec = new BrandSpec(brandFilter);
-		Pageable pageable = PageUtill.getPageable(pageLimit, pageNumber);
+		Pageable pageable = PageUtill.getPageable(pageNumber, pageLimit);
 		Page<Brand> page = brandRepository.findAll(brandSpec, pageable);
 		return page;
 	}
