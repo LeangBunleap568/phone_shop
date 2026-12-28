@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001_init_db_structure
+      author: bunleap
+      changes:
+        - createTable:
+            tableName: brand
+            columns:
+              - column:
+                  name: brand_id
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: brand_name
+                  type: VARCHAR(255)
+
+        - createTable:
+            tableName: models
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: brand_id
+                  type: INT
+                  constraints:
+                    foreignKeyName: fk_models_brand
+                    references: brand(brand_id)
