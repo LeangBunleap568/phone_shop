@@ -18,25 +18,27 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.Model;
 import com.bunleap.phone_shop.mapper.BrandMapper;
+import com.bunleap.phone_shop.mapper.ModelEntityMapper;
 import com.bunleap.phone_shop.dto.BrandDTO;
+import com.bunleap.phone_shop.dto.ModelDTO;
 import com.bunleap.phone_shop.dto.PageDTO;
 import com.bunleap.phone_shop.dto.PaginationDTO;
 import com.bunleap.phone_shop.service.BrandService;
+import com.bunleap.phone_shop.service.ModelService;
 
 import lombok.Getter;
-
+import lombok.RequiredArgsConstructor;
+import springfox.documentation.swagger2.mappers.ModelMapper;
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("brands")
 public class BrandController {
 	private final BrandRepository brandRepository;
-	@Autowired
-	private BrandService brandService;
-
-	BrandController(BrandRepository brandRepository) {
-		this.brandRepository = brandRepository;
-	}
-
+	private final BrandService brandService;
+	private final ModelEntityMapper modelMapper;
+	private final ModelService modelService;
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
 		Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
@@ -71,17 +73,13 @@ public class BrandController {
 //				.collect(Collectors.toList());
 		return ResponseEntity.ok(pagedto);
 	}
-	
-	
-	
-	
-	
-//	@GetMapping("filter")
-//	public ResponseEntity<?> getBrands(@RequestParam("name") String name) {
-//		List<BrandDTO> list = brandService.getBrands(name)
-//				.stream()
-//				.map(brand -> BrandMapper.INSTANCE.toBrandDTO(brand))
-//				.collect(Collectors.toList());
-//		return ResponseEntity.ok(list);
-//	}
+	@GetMapping("{id}/models")
+	public ResponseEntity<?> getModelByBrandId(@PathVariable("id") Integer brandId) {
+		List<Model> models = modelService.getByBrand(brandId);
+		List<ModelDTO> list = models.stream()
+				.map(modelMapper::toModelDTO)
+				.toList();
+		return ResponseEntity.ok(list);
+	}
+
 }

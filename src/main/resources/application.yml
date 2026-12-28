@@ -1,18 +1,18 @@
-#spring:
-#  datasource:
-#    url: jdbc:h2:mem:testdb
-#    username: sa
-#    password:
-#  jpa:
-#    hibernate:
-#      ddl-auto: update
-#    show-sql: true
-#  h2:
-#    console:
-#      enabled: true
-
+# Shown by the startup panel (filtered from pom.xml by maven-resources-plugin)
+app:
+  name: "@project.name@"
+  version: "@project.version@"
 
 spring:
+  main:
+    banner-mode: console
+  banner:
+    location: classpath:banner.txt
+
+  output:
+    ansi:
+      enabled: always   # colours in the terminal; set to "never" if you see raw escape codes
+
   datasource:
     url: jdbc:postgresql://localhost:5432/phone_shop_bunleap
     username: phoneshop_bunleap
@@ -27,6 +27,11 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
 server:
   error:
     include-message: always

@@ -9,8 +9,8 @@ import com.bunleap.phone_shop.entity.Model;
 import com.bunleap.phone_shop.service.BrandService;
 
 @Mapper(componentModel = "spring", uses = {BrandService.class})
-public interface ModelMapper {
-	ModelMapper INSTANCE = Mappers.getMapper(ModelMapper.class);
+public interface ModelEntityMapper {
+	ModelEntityMapper INSTANCE = Mappers.getMapper(ModelEntityMapper.class);
 	@Mapping(target = "brand",source="brandId")
 	Model toModel(ModelDTO dto);
 	@Mapping(target = "brandId",source="brand.id")
