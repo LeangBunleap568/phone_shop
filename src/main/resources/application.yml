@@ -21,7 +21,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update  
     show-sql: true
     properties:
       hibernate:
@@ -33,7 +33,7 @@ spring:
       matching-strategy: ant_path_matcher
   liquibase:
     change-log:  classpath:db/changelog/db.changelog-master.yml
-    enabled: true
+    enabled:  false  
 
 server:
   error:

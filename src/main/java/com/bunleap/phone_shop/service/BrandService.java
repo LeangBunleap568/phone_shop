@@ -5,15 +5,15 @@ import java.util.Map;
 
 import org.springframework.data.domain.Page;
 
-import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.BrandEntity;
 
 public interface BrandService {
 	
-	Brand create (Brand brand);
-	Brand getById(Integer id);
-	Brand update (Integer id,Brand brand);
-	List<Brand> getBrands();
-	List<Brand> getBrands(String name);
+	BrandEntity create (BrandEntity brand);
+	BrandEntity getById(Long id);
+	BrandEntity update (Long id,BrandEntity brand);
+	List<BrandEntity> getBrands();
+	List<BrandEntity> getBrands(String name);
 //	List<Brand> getBrands(Map<String, String> params);
-	Page<Brand> getBrands(Map<String, String> params);
+	Page<BrandEntity> getBrands(Map<String, String> params);
 }

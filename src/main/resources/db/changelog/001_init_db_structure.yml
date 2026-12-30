@@ -4,7 +4,7 @@ databaseChangeLog:
       author: bunleap
       changes:
         - createTable:
-            tableName: brand
+            tableName: brands
             columns:
               - column:
                   name: brand_id

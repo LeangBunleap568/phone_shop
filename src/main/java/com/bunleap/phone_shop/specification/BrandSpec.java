@@ -10,18 +10,18 @@ import javax.persistence.criteria.Root;
 
 import org.springframework.data.jpa.domain.Specification;
 
-import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.BrandEntity;
 import com.bunleap.phone_shop.utill.BrandFields;
 
 import lombok.Data;
 
 @Data
-public class BrandSpec implements Specification<Brand> {
+public class BrandSpec implements Specification<BrandEntity> {
 	private final BrandFilter brandFilter;
 	// ប្រើវាព្រោះយើងមិនដឺងមិនងាUserនឹងបោះអ្វីមកនឺងទុកលក្ខខណ្ឌបណ្តោះអាសន្ន
 	List<Predicate> predicate = new ArrayList<>();
 	@Override
-	public Predicate toPredicate(Root<Brand> brand, CriteriaQuery<?> query, CriteriaBuilder cb) {
+	public Predicate toPredicate(Root<BrandEntity> brand, CriteriaQuery<?> query, CriteriaBuilder cb) {
 		if (brandFilter.getName() != null) {
 			Predicate name = cb.like(cb.upper(brand.get(BrandFields.NAME)),
 					"%" + brandFilter.getName().toUpperCase() + "%");

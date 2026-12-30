@@ -17,7 +17,7 @@ import org.mockito.exceptions.base.MockitoException;
 import org.mockito.internal.verification.Times;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.BrandEntity;
 import com.bunleap.phone_shop.exception.ResourceNotFoundException;
 import com.bunleap.phone_shop.repository.BrandRepository;
 import com.bunleap.phone_shop.service.impl.BrandServiceImpl;
@@ -36,7 +36,7 @@ public class BrandServiceTest {
 		/* // given
 		Brand brand = new Brand();
 		brand.setName("Samsung");
-		brand.setId(1);
+		brand.setId(1L);
 		// when
 		when(brandRepository.save(any(Brand.class))).thenReturn(brand);
 		Brand input = brandService.create(new Brand());
@@ -45,9 +45,9 @@ public class BrandServiceTest {
 		*/
 		
 		// give 
-		Brand brand = new Brand();
+		BrandEntity brand = new BrandEntity();
 		brand.setName("Samsung");
-		brand.setId(1);
+		brand.setId(1L);
 		// when
 		brandService.create(brand);
 		// than
@@ -56,12 +56,12 @@ public class BrandServiceTest {
 	@Test
 	public void getId_Success() {
 		// given
-		Brand brand = new Brand();
+		BrandEntity brand = new BrandEntity();
 		brand.setName("Samsung");
-		brand.setId(1);
+		brand.setId(1L);
 		//when 
-		when(brandRepository.findById(1)).thenReturn(Optional.of(brand));
-		Brand input = brandService.getById(1);
+		when(brandRepository.findById(1L)).thenReturn(Optional.of(brand));
+		BrandEntity input = brandService.getById(1L);
 		// then
 		assertEquals(1,input.getId() );
 	}
@@ -70,8 +70,8 @@ public class BrandServiceTest {
 		// given
 		
 		//when
-			when(brandRepository.findById(2)).thenReturn(Optional.empty());
-			assertThatThrownBy(()-> brandService.getById(2))
+			when(brandRepository.findById(2L)).thenReturn(Optional.empty());
+			assertThatThrownBy(()-> brandService.getById(2L))
 				.isInstanceOf(ResourceNotFoundException.class)
 				.hasMessage("Brand with id = 2 not found");
 		//than

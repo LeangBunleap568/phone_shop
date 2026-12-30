@@ -5,10 +5,10 @@ import org.mapstruct.factory.Mappers;
 
 // map struct loombok dependency
 import com.bunleap.phone_shop.dto.BrandDTO;
-import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.BrandEntity;
 @Mapper
 public interface BrandMapper {
 	BrandMapper INSTANCE = 	Mappers.getMapper(BrandMapper.class);
-	Brand toBrand(BrandDTO brandDTO);
-	BrandDTO toBrandDTO(Brand entity);
+	BrandEntity toBrand(BrandDTO brandDTO);
+	BrandDTO toBrandDTO(BrandEntity entity);
 }

@@ -9,7 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import com.bunleap.phone_shop.entity.Brand;
+import com.bunleap.phone_shop.entity.BrandEntity;
 import com.bunleap.phone_shop.exception.ApiException;
 import com.bunleap.phone_shop.exception.ResourceNotFoundException;
 import com.bunleap.phone_shop.repository.BrandRepository;
@@ -28,31 +28,31 @@ public class BrandServiceImpl implements BrandService {
 	private final BrandRepository brandRepository;
 
 	@Override
-	public Brand create(Brand brand) {
+	public BrandEntity create(BrandEntity brand) {
 		return brandRepository.save(brand);
 	}
 
 	@Override
-	public Brand getById(Integer id) {
+	public BrandEntity getById(Long id) {
 		return brandRepository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Brand", id));
 	}
 
 	@Override
-	public Brand update(Integer id, Brand brandUpdate) {
-		Brand brand = getById(id);
+	public BrandEntity update(Long id, BrandEntity brandUpdate) {
+		BrandEntity brand = getById(id);
 		// ទាញ name ថ្មីមកដាក់ពីលើnameចាស់់
 		brand.setName(brandUpdate.getName());
 		return brandRepository.save(brand);
 	}
 
 	@Override
-	public List<Brand> getBrands() {
+	public List<BrandEntity> getBrands() {
 		return brandRepository.findAll();
 	}
 
 	@Override
-	public List<Brand> getBrands(String name) {
+	public List<BrandEntity> getBrands(String name) {
 		return brandRepository.findByNameContainingIgnoreCase(name);
 	}
 //	@Override
@@ -75,7 +75,7 @@ public class BrandServiceImpl implements BrandService {
 //	    return brandRepository.findAll(brandSpec);      // → List<Brand>
 //	}
 	@Override
-	public Page<Brand> getBrands(Map<String, String> params) {
+	public Page<BrandEntity> getBrands(Map<String, String> params) {
 		// check fillter
 		BrandFilter brandFilter = new BrandFilter();
 		if (params.containsKey(BrandFields.NAME)) {
@@ -84,7 +84,7 @@ public class BrandServiceImpl implements BrandService {
 		}
 		if (params.containsKey(BrandFields.ID)) {
 			String id = params.get(BrandFields.ID);
-			brandFilter.setId(Integer.parseInt(id));
+			brandFilter.setId(Long.parseLong(id));
 		}
 		// check pagination
 		int pageLimit = PageUtill.DEFAUL_PAGE_LIMIT;
@@ -97,7 +97,7 @@ public class BrandServiceImpl implements BrandService {
 		}
 		BrandSpec brandSpec = new BrandSpec(brandFilter);
 		Pageable pageable = PageUtill.getPageable(pageNumber, pageLimit);
-		Page<Brand> page = brandRepository.findAll(brandSpec, pageable);
+		Page<BrandEntity> page = brandRepository.findAll(brandSpec, pageable);
 		return page;
 	}
 

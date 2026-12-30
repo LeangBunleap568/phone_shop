@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.bunleap.phone_shop.dto.ModelDTO;
-import com.bunleap.phone_shop.entity.Model;
+import com.bunleap.phone_shop.entity.ModelEntity;
 import com.bunleap.phone_shop.mapper.ModelEntityMapper;
 import com.bunleap.phone_shop.service.BrandService;
 import com.bunleap.phone_shop.service.ModelService;
@@ -24,7 +24,7 @@ public class ModelController {
 	private final ModelEntityMapper modelMapper;
 	@PostMapping
 	public ResponseEntity<?> create (@RequestBody ModelDTO modelDTO){
-		Model model = modelMapper.toModel(modelDTO);
+		ModelEntity model = modelMapper.toModel(modelDTO);
 		model = modelService.save(model);
 		return ResponseEntity.ok(modelMapper.toModelDTO(model));
 	}

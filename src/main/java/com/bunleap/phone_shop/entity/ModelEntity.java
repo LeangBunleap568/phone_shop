@@ -1,20 +1,24 @@
 package com.bunleap.phone_shop.entity;
 
-import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 
 import lombok.Data;
 
 @Data
 @Entity
-public class Brand {
+@Table(name = "models")
+public class ModelEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "brand_id")
-	private Integer id;
-	@Column(name = "brand_name")
+	private Long id;	
 	private String name;
+	@ManyToOne
+	@JoinColumn(name = "brand_id")
+	private BrandEntity brand;
 }

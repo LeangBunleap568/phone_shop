@@ -5,5 +5,5 @@ import lombok.Data;
 @Data
 public class BrandFilter {
 	private String name;
-	private Integer id;
+	private Long id;
 }

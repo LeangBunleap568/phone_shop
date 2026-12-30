@@ -2,9 +2,10 @@ package com.bunleap.phone_shop.service;
 
 import java.util.List;
 
-import com.bunleap.phone_shop.entity.Model;
+import com.bunleap.phone_shop.entity.ModelEntity;
 
 public interface ModelService {
-	Model save(Model model);
-	List<Model> getByBrand(Integer brandId);
+	ModelEntity save(ModelEntity model);
+	List<ModelEntity> getByBrand(Long brandId);
+	ModelEntity getById(Long id);      
 }

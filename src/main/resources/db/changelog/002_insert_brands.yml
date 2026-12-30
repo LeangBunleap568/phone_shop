@@ -4,7 +4,7 @@ databaseChangeLog:
       author: bunleap
       changes:
         - loadData:
-            tableName: brand
+            tableName: brands
             file: db/data/002_brands.csv
             columns:
               - column:
