@@ -19,7 +19,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "products",uniqueConstraints = {@UniqueConstraint(columnNames = {"model_id","color_id"})})
-public class ProductEntity {
+public class Product {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id")
@@ -34,11 +34,11 @@ public class ProductEntity {
 
 	@ManyToOne
 	@JoinColumn(name = "model_id")
-	private ModelEntity model;
+	private Model model;
 	
 	@ManyToOne
 	@JoinColumn(name = "color_id")
-	private ColorEntity color;
+	private Color color;
 	
 	@Column(name = "sale_price")
 	private BigDecimal salePrice;

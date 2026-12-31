@@ -1,11 +1,12 @@
 package com.bunleap.phone_shop.mapper;
 
-import java.lang.annotation.Target;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import com.bunleap.phone_shop.dto.ProductDTO;
-import com.bunleap.phone_shop.entity.ProductEntity;
+import com.bunleap.phone_shop.dto.ProductImportDTO;
+import com.bunleap.phone_shop.entity.Product;
+import com.bunleap.phone_shop.entity.ProductImportHistory;
 import com.bunleap.phone_shop.service.ColorService;
 import com.bunleap.phone_shop.service.ModelService;
 
@@ -13,5 +14,9 @@ import com.bunleap.phone_shop.service.ModelService;
 public interface ProductMapper {
 	@Mapping(target = "model" , source="modelId")
 	@Mapping(target = "color" , source="colorId")
-	ProductEntity toProductEntity(ProductDTO dto);
+	Product toProduct(ProductDTO dto);
+	@Mapping(target = "product",source = "product")
+	@Mapping(target = "id", ignore = true)
+	@Mapping(target = "dateImport", ignore = true)
+	ProductImportHistory toProductImportHistory(ProductImportDTO dto,Product product);
 }

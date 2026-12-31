@@ -12,6 +12,8 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import lombok.Data;
 
 @Data
@@ -22,7 +24,7 @@ public class ProductImportHistory {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "import_id")
 	private Long id;
-	
+	@CreationTimestamp
 	@Column(name = "date_import")
 	private LocalDateTime dateImport;
 	
@@ -34,5 +36,5 @@ public class ProductImportHistory {
 	
 	@ManyToOne
 	@JoinColumn(name = "product_id")
-	private ProductEntity product;
+	private Product product;
 }

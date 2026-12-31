@@ -2,8 +2,8 @@ package com.bunleap.phone_shop.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.bunleap.phone_shop.entity.ColorEntity;
+import com.bunleap.phone_shop.entity.Color;
 
-public interface ColorRepository extends JpaRepository<ColorEntity, Long> {
+public interface ColorRepository extends JpaRepository<Color, Long> {
 
 }

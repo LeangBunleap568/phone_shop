@@ -1,8 +1,10 @@
 package com.bunleap.phone_shop.service;
 
-import com.bunleap.phone_shop.entity.ProductEntity;
+import com.bunleap.phone_shop.dto.ProductImportDTO;
+import com.bunleap.phone_shop.entity.Product;
 
 public interface ProductService {
-	ProductEntity create(ProductEntity product);
-	ProductEntity getById(Long id);
+	Product create(Product product);
+	Product getById(Long id);
+	void importProduct(ProductImportDTO productImportDTO);
 }

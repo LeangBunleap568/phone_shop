@@ -33,7 +33,7 @@ spring:
       matching-strategy: ant_path_matcher
   liquibase:
     change-log:  classpath:db/changelog/db.changelog-master.yml
-    enabled:  false  
+    enabled:  false   
 
 server:
   error:
@@ -42,5 +42,8 @@ server:
 
 
 logging:
+  pattern:
+    # Short coloured lines in the console only; logs/app.log keeps the full format
+    console: "%clr(%d{HH:mm:ss}){faint} %clr(%-5level) %clr(%-28.28logger{0}){cyan} %m%n%wEx"
   file:
     name: logs/app.log

@@ -17,7 +17,7 @@ import org.mockito.exceptions.base.MockitoException;
 import org.mockito.internal.verification.Times;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.bunleap.phone_shop.entity.BrandEntity;
+import com.bunleap.phone_shop.entity.Brand;
 import com.bunleap.phone_shop.exception.ResourceNotFoundException;
 import com.bunleap.phone_shop.repository.BrandRepository;
 import com.bunleap.phone_shop.service.impl.BrandServiceImpl;
@@ -45,7 +45,7 @@ public class BrandServiceTest {
 		*/
 		
 		// give 
-		BrandEntity brand = new BrandEntity();
+		Brand brand = new Brand();
 		brand.setName("Samsung");
 		brand.setId(1L);
 		// when
@@ -56,12 +56,12 @@ public class BrandServiceTest {
 	@Test
 	public void getId_Success() {
 		// given
-		BrandEntity brand = new BrandEntity();
+		Brand brand = new Brand();
 		brand.setName("Samsung");
 		brand.setId(1L);
 		//when 
 		when(brandRepository.findById(1L)).thenReturn(Optional.of(brand));
-		BrandEntity input = brandService.getById(1L);
+		Brand input = brandService.getById(1L);
 		// then
 		assertEquals(1,input.getId() );
 	}

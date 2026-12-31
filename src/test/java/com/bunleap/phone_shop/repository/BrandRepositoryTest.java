@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
-import com.bunleap.phone_shop.entity.BrandEntity;
+import com.bunleap.phone_shop.entity.Brand;
 import com.bunleap.phone_shop.service.BrandService;
 @DataJpaTest
 public class BrandRepositoryTest {
@@ -18,11 +18,11 @@ public class BrandRepositoryTest {
 	//given
 	@Test
 	public void BrandRepTest() {
-		BrandEntity brand = new BrandEntity();
+		Brand brand = new Brand();
 		brand.setName("leap");
 		brandRepository.save(brand);
 	// given
-	List<BrandEntity>  brandName = brandRepository.findByNameContainingIgnoreCase("L");
+	List<Brand>  brandName = brandRepository.findByNameContainingIgnoreCase("L");
 	assertEquals("leap",brandName.get(0).getName() );
 	}
 	

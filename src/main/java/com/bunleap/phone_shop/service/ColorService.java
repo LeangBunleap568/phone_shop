@@ -1,8 +1,8 @@
 package com.bunleap.phone_shop.service;
 
-import com.bunleap.phone_shop.entity.ColorEntity;
+import com.bunleap.phone_shop.entity.Color;
 
 public interface ColorService {
-	ColorEntity create(ColorEntity color);
-	ColorEntity getById(Long id);
+	Color create(Color color);
+	Color getById(Long id);
 }
